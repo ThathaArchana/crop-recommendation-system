@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ text["login"] }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>{{ text["login"] }}</h1>
+
+    <form method="POST">
+
+        <input type="email"
+               name="email"
+               placeholder="{% if session.get('language') == 'te' %}ఇమెయిల్{% else %}Email{% endif %}"
+               required>
+
+        <input type="password"
+               name="password"
+               placeholder="{% if session.get('language') == 'te' %}పాస్‌వర్డ్{% else %}Password{% endif %}"
+               required>
+
+        <button type="submit">
+            {{ text["login"] }}
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/register">
+        {% if session.get('language') == 'te' %}
+            కొత్త ఖాతా సృష్టించండి
+        {% else %}
+            Create New Account
+        {% endif %}
+    </a>
+
+</div>
+
+</body>
+</html>

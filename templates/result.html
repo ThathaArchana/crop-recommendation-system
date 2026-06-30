@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ text["recommended_crop"] }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🌱 {{ text["recommended_crop"] }}</h1>
+
+    <img src="{{ url_for('static', filename='images/' + image) }}"
+         class="crop-image"
+         alt="Crop Image">
+
+    <h2 style="text-align:center;">
+        {{ crop }}
+    </h2>
+
+    <hr>
+
+    <h3>🌾 {{ text["crop_details"] }}</h3>
+
+    <p><b>{{ text["season"] }}:</b> {{ season }}</p>
+    <p><b>{{ text["water"] }}:</b> {{ water }}</p>
+    <p><b>{{ text["harvest"] }}:</b> {{ harvest }}</p>
+    <p><b>{{ text["soil"] }}:</b> {{ soil }}</p>
+
+    <hr>
+
+    <h3>🧪 {{ text["soil_health"] }}</h3>
+
+    <p><b>{{ text["nitrogen"] }}:</b> {{ nitrogen_status }}</p>
+    <p><b>{{ text["advice"] }}:</b> {{ nitrogen_advice }}</p>
+
+    <p><b>{{ text["phosphorus"] }}:</b> {{ phosphorus_status }}</p>
+    <p><b>{{ text["advice"] }}:</b> {{ phosphorus_advice }}</p>
+
+    <p><b>{{ text["potassium"] }}:</b> {{ potassium_status }}</p>
+    <p><b>{{ text["advice"] }}:</b> {{ potassium_advice }}</p>
+
+    <hr>
+
+    <h3>🧪 {{ text["ph_analysis"] }}</h3>
+
+    <p>
+        <b>
+        {% if session.get('language') == 'te' %}
+            స్థితి
+        {% else %}
+            Status
+        {% endif %}
+        :</b>
+        {{ ph_status }}
+    </p>
+
+    <p>
+        <b>{{ text["advice"] }}:</b>
+        {{ ph_advice }}
+    </p>
+
+    <hr>
+
+    <h3>🌾 {{ text["fertilizer"] }}</h3>
+
+    <p>{{ fertilizer }}</p>
+
+    <hr>
+
+    <h3>
+        {% if session.get('language') == 'te' %}
+            🌱 పంటకు అవసరమైన ఎరువులు
+        {% else %}
+            🌱 Crop Specific Recommendation
+        {% endif %}
+    </h3>
+
+    {% if crop == "rice" %}
+        <p>✓ Urea - 50 kg/acre</p>
+        <p>✓ DAP - 25 kg/acre</p>
+        <p>✓ Potash - 10 kg/acre</p>
+
+    {% elif crop == "maize" %}
+        <p>✓ Urea - 40 kg/acre</p>
+        <p>✓ DAP - 20 kg/acre</p>
+        <p>✓ Potash - 15 kg/acre</p>
+
+    {% elif crop == "cotton" %}
+        <p>✓ Urea - 45 kg/acre</p>
+        <p>✓ DAP - 30 kg/acre</p>
+        <p>✓ Potash - 20 kg/acre</p>
+
+    {% elif crop == "mango" %}
+        <p>✓ Organic Compost - 50 kg/tree</p>
+        <p>✓ NPK Fertilizer - 5 kg/tree</p>
+
+    {% else %}
+        <p>{{ fertilizer }}</p>
+    {% endif %}
+
+    <br>
+
+    <a href="/recommend">
+        <button>
+            🔄 {{ text["try_again"] }}
+        </button>
+    </a>
+
+    <br><br>
+
+    <a href="/dashboard">
+        <button class="back-btn">
+            ⬅ {{ text["back_dashboard"] }}
+        </button>
+    </a>
+
+</div>
+
+</body>
+</html>

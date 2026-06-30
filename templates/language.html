@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Language</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🌐 Select Language</h1>
+
+    <p style="text-align:center;">
+        Please choose your preferred language.
+    </p>
+
+    <br>
+
+    <a href="/set_language/en">
+        <button>
+            🇬🇧 English
+        </button>
+    </a>
+
+    <br><br>
+
+    <a href="/set_language/te">
+        <button>
+            🇮🇳 తెలుగు
+        </button>
+    </a>
+
+</div>
+
+</body>
+</html>

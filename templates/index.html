@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Recommendation System</title>
+</head>
+<body>
+
+    <h1>Crop Recommendation System</h1>
+
+    <form action="/predict" method="post">
+
+        <label>Nitrogen (N):</label>
+        <input type="number" name="N" required><br><br>
+
+        <label>Phosphorus (P):</label>
+        <input type="number" name="P" required><br><br>
+
+        <label>Potassium (K):</label>
+        <input type="number" name="K" required><br><br>
+
+        <label>Temperature:</label>
+        <input type="number" step="any" name="temperature" required><br><br>
+
+        <label>Humidity:</label>
+        <input type="number" step="any" name="humidity" required><br><br>
+
+        <label>pH:</label>
+        <input type="number" step="any" name="ph" required><br><br>
+
+        <label>Rainfall:</label>
+        <input type="number" step="any" name="rainfall" required><br><br>
+
+        <button type="submit">Predict Crop</button>
+
+    </form>
+
+</body>
+</html>

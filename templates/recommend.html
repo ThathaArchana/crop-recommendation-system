@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ text["crop_recommendation"] }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🌱 {{ text["crop_recommendation"] }}</h1>
+
+    <form action="/predict" method="POST">
+
+        <input type="number"
+               name="N"
+               placeholder="{% if session.get('language') == 'te' %}నైట్రోజన్{% else %}Nitrogen{% endif %}"
+               required>
+
+        <input type="number"
+               name="P"
+               placeholder="{% if session.get('language') == 'te' %}ఫాస్ఫరస్{% else %}Phosphorus{% endif %}"
+               required>
+
+        <input type="number"
+               name="K"
+               placeholder="{% if session.get('language') == 'te' %}పొటాషియం{% else %}Potassium{% endif %}"
+               required>
+
+        <input type="number"
+               step="any"
+               name="temperature"
+               placeholder="{% if session.get('language') == 'te' %}ఉష్ణోగ్రత{% else %}Temperature{% endif %}"
+               required>
+
+        <input type="number"
+               step="any"
+               name="humidity"
+               placeholder="{% if session.get('language') == 'te' %}తేమ{% else %}Humidity{% endif %}"
+               required>
+
+        <input type="number"
+               step="any"
+               name="ph"
+               placeholder="{% if session.get('language') == 'te' %}నేల pH విలువ{% else %}Soil pH Value{% endif %}"
+               required>
+
+        <input type="number"
+               step="any"
+               name="rainfall"
+               placeholder="{% if session.get('language') == 'te' %}వర్షపాతం{% else %}Rainfall{% endif %}"
+               required>
+
+        <button type="submit">
+            🌾 {{ text["predict_crop"] }}
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/dashboard">
+        <button type="button" class="back-btn">
+            ⬅ {{ text["back_dashboard"] }}
+        </button>
+    </a>
+
+</div>
+
+</body>
+</html>

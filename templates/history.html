@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ text["prediction_history"] }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📊 {{ text["prediction_history"] }}</h1>
+
+    {% if records %}
+
+        {% for r in records %}
+
+        <div style="background:#f1f8e9; padding:15px; margin:12px 0; border-radius:10px;">
+
+            <h3>
+                🌱
+                {% if session.get('language') == 'te' %}
+                    పంట
+                {% else %}
+                    Crop
+                {% endif %}
+                :
+                {{ r[0] }}
+            </h3>
+
+            <p>
+                <b>{{ text["nitrogen"] }}:</b> {{ r[1] }}
+                |
+                <b>{{ text["phosphorus"] }}:</b> {{ r[2] }}
+                |
+                <b>{{ text["potassium"] }}:</b> {{ r[3] }}
+            </p>
+
+            <p>
+                <b>
+                {% if session.get('language') == 'te' %}
+                    ఉష్ణోగ్రత
+                {% else %}
+                    Temperature
+                {% endif %}
+                :</b>
+                {{ r[4] }}
+
+                |
+
+                <b>
+                {% if session.get('language') == 'te' %}
+                    తేమ
+                {% else %}
+                    Humidity
+                {% endif %}
+                :</b>
+                {{ r[5] }}
+            </p>
+
+            <p>
+                <b>pH:</b> {{ r[6] }}
+
+                |
+
+                <b>
+                {% if session.get('language') == 'te' %}
+                    వర్షపాతం
+                {% else %}
+                    Rainfall
+                {% endif %}
+                :</b>
+
+                {{ r[7] }}
+            </p>
+
+            <p>
+                <b>
+                {% if session.get('language') == 'te' %}
+                    తేదీ
+                {% else %}
+                    Date
+                {% endif %}
+                :</b>
+
+                {{ r[8] }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p style="text-align:center;">
+
+            {% if session.get('language') == 'te' %}
+                ఇప్పటివరకు ఎలాంటి అంచనాల చరిత్ర లేదు.
+            {% else %}
+                No Prediction History Found.
+            {% endif %}
+
+        </p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/dashboard">
+        <button>
+            ⬅ {{ text["back_dashboard"] }}
+        </button>
+    </a>
+
+</div>
+
+</body>
+</html>

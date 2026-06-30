@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ text["dashboard"] }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>{{ text["welcome"] }} {{ name }}</h1>
+
+    <a href="/recommend">
+        <button>
+            🌱 {{ text["crop_recommendation"] }}
+        </button>
+    </a>
+
+    <br><br>
+
+    <a href="/history">
+        <button>
+            📊 {{ text["prediction_history"] }}
+        </button>
+    </a>
+
+    <br><br>
+
+    <a href="/soilph">
+        <button>
+            🧪 {{ text["soil_ph"] }}
+        </button>
+    </a>
+
+    <br><br>
+
+    <a href="/logout">
+        <button>
+            🚪 {{ text["logout"] }}
+        </button>
+    </a>
+
+</div>
+
+</body>
+</html>

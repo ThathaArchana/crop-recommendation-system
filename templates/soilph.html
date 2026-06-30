@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ text["soil_ph"] }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🧪 {{ text["soil_ph"] }}</h1>
+
+    {% if session.get('language') == 'te' %}
+
+        <h3>1. డిజిటల్ pH మీటర్ ఉపయోగించడం</h3>
+        <p>10–15 cm లోతు నుండి నేల నమూనా తీసుకోండి.</p>
+        <p>ఆ నేలను శుభ్రమైన నీటితో కలపండి.</p>
+        <p>pH మీటర్‌ను ఆ మిశ్రమంలో పెట్టండి.</p>
+        <p>కొన్ని సెకన్లు వేచి pH విలువను గమనించండి.</p>
+
+        <h3>2. Soil Testing Kit ఉపయోగించడం</h3>
+        <p>నేల నమూనాను టెస్టింగ్ కంటైనర్‌లో పెట్టండి.</p>
+        <p>కిట్‌లో ఇచ్చిన టెస్టింగ్ సొల్యూషన్‌ను కలపండి.</p>
+        <p>వచ్చిన రంగును pH చార్ట్‌తో పోల్చండి.</p>
+
+        <h3>pH Range Guide</h3>
+        <p><b>6.5 కంటే తక్కువ:</b> ఆమ్ల నేల</p>
+        <p><b>6.5 - 7.5:</b> సాధారణ నేల</p>
+        <p><b>7.5 కంటే ఎక్కువ:</b> క్షార నేల</p>
+
+        <h3>సలహాలు</h3>
+        <p><b>ఆమ్ల నేల:</b> Agricultural Lime వేయండి.</p>
+        <p><b>సాధారణ నేల:</b> చాలా పంటలకు అనుకూలం.</p>
+        <p><b>క్షార నేల:</b> Organic Matter లేదా Gypsum వేయండి.</p>
+
+    {% else %}
+
+        <h3>1. Using Digital pH Meter</h3>
+        <p>Collect soil from 10–15 cm depth.</p>
+        <p>Mix the soil with clean water.</p>
+        <p>Insert the pH meter into the mixture.</p>
+        <p>Wait for a few seconds and note the pH value.</p>
+
+        <h3>2. Using Soil Testing Kit</h3>
+        <p>Take soil sample in the testing container.</p>
+        <p>Add the testing solution given in the kit.</p>
+        <p>Compare the color with the pH chart.</p>
+
+        <h3>pH Range Guide</h3>
+        <p><b>Below 6.5:</b> Acidic Soil</p>
+        <p><b>6.5 - 7.5:</b> Neutral Soil</p>
+        <p><b>Above 7.5:</b> Alkaline Soil</p>
+
+        <h3>Suggestions</h3>
+        <p><b>Acidic Soil:</b> Add agricultural lime.</p>
+        <p><b>Neutral Soil:</b> Suitable for most crops.</p>
+        <p><b>Alkaline Soil:</b> Add organic matter or gypsum.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/dashboard">
+        <button class="back-btn">
+            ⬅ {{ text["back_dashboard"] }}
+        </button>
+    </a>
+
+</div>
+
+</body>
+</html>
